@@ -5,7 +5,7 @@ import cors from 'cors' // Permite peticiones desde el frontend.
 import express from 'express' // Importa el servidor HTTP.
 
 const app = express() // Crea la aplicación del servidor.
-const PUERTO = 3000 // Define el puerto de la API.
+const PUERTO = process.env.PORT || 3000 // Usa el puerto asignado por el servidor o el 3000 en local.
 const rutaBaseDatos = fileURLToPath(new URL('./db.json', import.meta.url)) // Define la ruta de la base JSON.
 
 if (!existsSync(rutaBaseDatos)) { // Comprueba si la base JSON ya existe.
