@@ -31,7 +31,7 @@ function Inicio() { // Define la vista principal de notas pendientes.
 
     async function cargarNotas() { // Solicita las notas al servidor.
       try { // Maneja la petición y la respuesta.
-        const respuesta = await fetch(`http://localhost:3000/api/notas/${usuario.id}`) // Solicita las notas del usuario.
+        const respuesta = await fetch(`https://proyecto-final-fastnota.onrender.com/api/notas/${usuario.id}`) // Solicita las notas del usuario.
         const datos = await respuesta.json() // Lee la lista o el mensaje de error.
 
         if (!respuesta.ok) { // Comprueba si la petición falló.
@@ -87,7 +87,7 @@ function Inicio() { // Define la vista principal de notas pendientes.
     }
 
     try { // Envía la nueva nota al servidor.
-      const respuesta = await fetch('http://localhost:3000/api/notas', {
+      const respuesta = await fetch('https://proyecto-final-fastnota.onrender.com/api/notas', {
         method: 'POST', // Envía una solicitud para crear la nota.
         headers: { 'Content-Type': 'application/json' }, // Indica que el cuerpo está en JSON.
         body: JSON.stringify({ // Envía los datos de la nueva nota.
@@ -122,7 +122,7 @@ function Inicio() { // Define la vista principal de notas pendientes.
 
   async function terminarNota(id) { // Marca una nota como terminada.
     try { // Envía el cambio al servidor.
-      const respuesta = await fetch(`http://localhost:3000/api/notas/${id}`, {
+      const respuesta = await fetch(`https://proyecto-final-fastnota.onrender.com/api/notas/${id}`, {
         method: 'PUT', // Envía una solicitud para actualizar la nota.
         headers: { 'Content-Type': 'application/json' }, // Indica que el cuerpo está en JSON.
         body: JSON.stringify({ completada: true }), // Marca la nota como completada.
@@ -177,7 +177,7 @@ function Inicio() { // Define la vista principal de notas pendientes.
     }
 
     try { // Envía los cambios al servidor.
-      const respuesta = await fetch(`http://localhost:3000/api/notas/${nota.id}`, {
+      const respuesta = await fetch(`https://proyecto-final-fastnota.onrender.com/api/notas/${nota.id}`, {
         method: 'PUT', // Envía una solicitud para actualizar la nota.
         headers: { 'Content-Type': 'application/json' }, // Indica que el cuerpo está en JSON.
         body: JSON.stringify({ // Envía el título y la descripción.

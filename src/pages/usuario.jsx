@@ -38,7 +38,7 @@ function Usuario() { // Define el perfil con las notas terminadas.
 
     async function cargarNotas() { // Solicita las notas al servidor.
       try { // Maneja la petición y la respuesta.
-        const respuesta = await fetch(`http://localhost:3000/api/notas/${usuarioId}`) // Solicita las notas del usuario.
+        const respuesta = await fetch(`https://proyecto-final-fastnota.onrender.com/api/notas/${usuarioId}`) // Solicita las notas del usuario.
         const datos = await respuesta.json() // Lee la lista o el mensaje de error.
 
         if (!respuesta.ok) { // Comprueba si la petición falló.
@@ -67,7 +67,7 @@ function Usuario() { // Define el perfil con las notas terminadas.
 
   async function moverAHome(id) { // Devuelve una nota terminada a la lista pendiente.
     try { // Envía el cambio al servidor.
-      const respuesta = await fetch(`http://localhost:3000/api/notas/${id}`, {
+      const respuesta = await fetch(`https://proyecto-final-fastnota.onrender.com/api/notas/${id}`, {
         method: 'PUT', // Envía una solicitud para actualizar la nota.
         headers: { 'Content-Type': 'application/json' }, // Indica que el cuerpo está en JSON.
         body: JSON.stringify({ completada: false }), // Marca la nota como pendiente.
@@ -103,12 +103,12 @@ function Usuario() { // Define el perfil con las notas terminadas.
     }
 
     try { // Envía la solicitud de eliminación.
-      const respuesta = await fetch(`http://localhost:3000/api/notas/${id}`, {
+      const respuesta = await fetch(`https://proyecto-final-fastnota.onrender.com/api/notas/${id}`, {
         method: 'DELETE', // Solicita eliminar la nota.
       })
       const datos = await respuesta.json() // Lee la respuesta del servidor.
 
-      if (!respuesta.ok) { // Comprueba si el servidor rechazó la eliminación.
+      if (!respuesta.ok) { // Comprueba si el servidor rechazó la eliminación.  
         throw new Error(datos.error || 'No se pudo eliminar la nota.') // Informa el error recibido.
       }
 

@@ -25,7 +25,7 @@ function InicioSesion() { // Define el formulario de acceso.
     setEnviando(true) // Deshabilita el botón mientras se procesa la petición.
 
     try { // Envía las credenciales al servidor.
-      const respuesta = await fetch('http://localhost:3000/api/login', {
+      const respuesta = await fetch('https://proyecto-final-fastnota.onrender.com/api/login', {
         method: 'POST', // Envía una solicitud de acceso.
         headers: { 'Content-Type': 'application/json' }, // Indica que el cuerpo está en JSON.
         body: JSON.stringify({ correoOTelefono, contrasena }), // Envía el contacto y la contraseña.

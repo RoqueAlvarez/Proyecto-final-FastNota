@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom' // Importa los componentes de navegación.
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom' // Importa los componentes de navegación.
 import Inicio from './pages/home.jsx' // Importa la página principal de notas.
 import InicioSesion from './pages/login.jsx' // Importa la página de acceso.
 import Registro from './pages/registro.jsx' // Importa la página de registro.
@@ -11,7 +11,7 @@ import './App.css' // Carga los estilos de la aplicación.
 
 const Aplicacion = () => { // Define las rutas disponibles en FastNota.
   return (
-    <BrowserRouter> {/* Habilita la navegación del navegador dentro de React. */}
+    <HashRouter> {/* Habilita la navegación del navegador dentro de React. */}
       <Routes>
         <Route path="/" element={<Navigate to="/home" replace />} /> {/* Redirige la ruta raíz al inicio. */}
         <Route
@@ -66,7 +66,7 @@ const Aplicacion = () => { // Define las rutas disponibles en FastNota.
           }
         /> {/* Redirige rutas desconocidas a la página de error. */}
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   )
 }
 

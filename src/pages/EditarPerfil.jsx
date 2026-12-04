@@ -78,7 +78,7 @@ function EditarPerfil() { // Define el formulario para editar el perfil.
     setGuardando(true) // Deshabilita el botón mientras se guarda.
 
     try { // Envía los cambios al servidor.
-      const respuesta = await fetch(`http://localhost:3000/api/usuarios/${usuario.id}`, {
+      const respuesta = await fetch(`https://proyecto-final-fastnota.onrender.com/api/usuarios/${usuario.id}`, {
         method: 'PUT', // Envía una solicitud de actualización.
         headers: { 'Content-Type': 'application/json' }, // Indica que el cuerpo está en JSON.
         body: JSON.stringify(formulario), // Envía los datos del perfil.

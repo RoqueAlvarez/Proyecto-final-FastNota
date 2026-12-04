@@ -62,7 +62,7 @@ function Registro() { // Define el formulario para crear una cuenta.
     setEnviando(true) // Deshabilita el botón durante la petición.
 
     try { // Envía los datos de registro al servidor.
-      const respuesta = await fetch('http://localhost:3000/api/registro', {
+      const respuesta = await fetch('https://proyecto-final-fastnota.onrender.com/api/registro', {
         method: 'POST', // Envía una solicitud para crear una cuenta.
         headers: { 'Content-Type': 'application/json' }, // Indica que el cuerpo está en JSON.
         body: JSON.stringify({ // Envía los datos de la cuenta.
