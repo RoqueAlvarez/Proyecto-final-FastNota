@@ -1,30 +1,30 @@
-import Contexto from "./Contexto"; // Importa el contexto de la aplicación.
-import { useReducer } from "react"; // Importa el hook que administra el estado global.
-import MiReducer from "./MiReducer"; // Importa la función que actualiza el estado.
-import type from "./type"; // Importa los tipos de acciones disponibles.
+import Contexto from "./Contexto"; 
+import { useReducer } from "react"; 
+import MiReducer from "./MiReducer"; 
+import type from "./type"; 
 
-const Provider = ({ children }) => { // Recibe las vistas que usarán el estado global.
-    const [estado, dispatch] = useReducer(MiReducer, { conectado: false, usuario: null }); // Inicia el estado de sesión.
+const Provider = ({ children }) => { 
+    const [estado, dispatch] = useReducer(MiReducer, { conectado: false, usuario: null }); 
 
-    const login = (sesion) => { // Envía la acción para guardar el usuario activo.
+    const login = (sesion) => { 
         dispatch({
-            type: type.login, // Indica que se inicia sesión.
-            datos: sesion // Entrega los datos del usuario al reducer.
+            type: type.login, 
+            datos: sesion 
         });
     }
 
-    const cerrar_sesion = () => { // Envía la acción para cerrar la sesión.
+    const cerrar_sesion = () => { 
         dispatch({
-            type: type.logout, // Indica que se cierra sesión.
-            datos: null // No envía datos de usuario al cerrar sesión.
+            type: type.logout, 
+            datos: null 
         });
     }
 
-    return ( // Comparte estado y acciones con las vistas descendientes.
-        <Contexto.Provider value={{ ...estado, login, cerrar_sesion }}> {/* Expone la conexión, el usuario y las acciones. */}
-            {children} {/* Renderiza la vista recibida por el proveedor. */}
+    return ( 
+        <Contexto.Provider value={{ ...estado, login, cerrar_sesion }}> 
+            {children} 
         </Contexto.Provider>
     )
 }
 
-export default Provider; // Exporta el proveedor para envolver la aplicación.
+export default Provider; 

@@ -1,11 +1,11 @@
-import { useContext, useEffect, useState } from 'react' // Importa hooks para contexto, efectos y estado.
-import { Navigate, NavLink, useNavigate, useParams } from 'react-router-dom' // Importa navegación y parámetros de ruta.
-import Swal from 'sweetalert2' // Importa las alertas de la aplicación.
-import Contexto from '../context/Contexto.jsx' // Importa el estado global de sesión.
+import { useContext, useEffect, useState } from 'react'
+import { Navigate, NavLink, useNavigate, useParams } from 'react-router-dom'
+import Swal from 'sweetalert2'
+import Contexto from '../context/Contexto.jsx'
 
-function renderizarTextoConEnlaces(texto) { // Convierte enlaces escritos en texto en enlaces clicables.
-  return String(texto || '').split(/(https?:\/\/[^\s]+)/g).map((parte, indice) => // Separa el texto por direcciones web.
-    /^https?:\/\//.test(parte) ? ( // Comprueba si la parte actual es un enlace.
+function renderizarTextoConEnlaces(texto) {
+  return String(texto || '').split(/(https?:\/\/[^\s]+)/g).map((parte, indice) =>
+    /^https?:\/\//.test(parte) ? (
       <a
         href={parte}
         target="_blank"
@@ -21,119 +21,119 @@ function renderizarTextoConEnlaces(texto) { // Convierte enlaces escritos en tex
   )
 }
 
-function Usuario() { // Define el perfil con las notas terminadas.
-  const { nombre } = useParams() // Lee el nombre de perfil solicitado en la ruta.
-  const navegar = useNavigate() // Prepara la navegación al cerrar sesión.
-  const { usuario, cerrar_sesion } = useContext(Contexto) // Obtiene el usuario y la acción para cerrar sesión.
-  const [notas, setNotas] = useState([]) // Guarda las notas terminadas.
-  const usuarioId = usuario?.id // Obtiene el identificador del usuario activo.
-  const rutaNombre = usuario?.rutaNombre // Obtiene la ruta actual del usuario.
+function Usuario() {
+  const { nombre } = useParams()
+  const navegar = useNavigate()
+  const { usuario, cerrar_sesion } = useContext(Contexto)
+  const [notas, setNotas] = useState([])
+  const usuarioId = usuario?.id
+  const rutaNombre = usuario?.rutaNombre
 
-  useEffect(() => { // Carga notas cuando el usuario y la ruta son válidos.
-    if (!usuarioId || nombre !== rutaNombre) { // Comprueba que coincidan usuario y ruta.
-      return // Evita cargar datos para un perfil inválido.
+  useEffect(() => {
+    if (!usuarioId || nombre !== rutaNombre) {
+      return
     }
 
-    let activo = true // Indica si el componente sigue montado.
+    let activo = true
 
-    async function cargarNotas() { // Solicita las notas al servidor.
-      try { // Maneja la petición y la respuesta.
-        const respuesta = await fetch(`https://proyecto-final-fastnota.onrender.com/api/notas/${usuarioId}`) // Solicita las notas del usuario.
-        const datos = await respuesta.json() // Lee la lista o el mensaje de error.
+    async function cargarNotas() {
+      try {
+        const respuesta = await fetch(`https://proyecto-final-fastnota.onrender.com/api/notas/${usuarioId}`)
+        const datos = await respuesta.json()
 
-        if (!respuesta.ok) { // Comprueba si la petición falló.
-          throw new Error(datos.error || 'No se pudieron cargar las notas.') // Informa el error recibido.
+        if (!respuesta.ok) {
+          throw new Error(datos.error || 'No se pudieron cargar las notas.')
         }
 
-        if (activo) { // Evita actualizar estado si la vista ya se desmontó.
-          setNotas(datos.filter((nota) => nota.completada === true)) // Guarda solo las notas terminadas.
+        if (activo) {
+          setNotas(datos.filter((nota) => nota.completada === true))
         }
-      } catch (error) { // Maneja errores de red o del servidor.
-        if (activo) { // Muestra el aviso solo mientras la vista siga activa.
-          await Swal.fire({ // Informa que no se cargaron las notas.
-            icon: 'error', // Indica que ocurrió un error.
-            title: 'Error', // Muestra el título del aviso.
-            text: error.message, // Muestra el detalle del error.
+      } catch (error) {
+        if (activo) {
+          await Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: error.message,
           })
         }
       }
     }
 
-    cargarNotas() // Inicia la carga de notas.
-    return () => { // Limpia la marca al desmontar la vista.
-      activo = false // Evita actualizaciones después del desmontaje.
+    cargarNotas()
+    return () => {
+      activo = false
     }
-  }, [nombre, rutaNombre, usuarioId]) // Repite la carga si cambia la ruta o el usuario.
+  }, [nombre, rutaNombre, usuarioId])
 
-  async function moverAHome(id) { // Devuelve una nota terminada a la lista pendiente.
-    try { // Envía el cambio al servidor.
+  async function moverAHome(id) {
+    try {
       const respuesta = await fetch(`https://proyecto-final-fastnota.onrender.com/api/notas/${id}`, {
-        method: 'PUT', // Envía una solicitud para actualizar la nota.
-        headers: { 'Content-Type': 'application/json' }, // Indica que el cuerpo está en JSON.
-        body: JSON.stringify({ completada: false }), // Marca la nota como pendiente.
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ completada: false }),
       })
-      const datos = await respuesta.json() // Lee la respuesta del servidor.
+      const datos = await respuesta.json()
 
-      if (!respuesta.ok) { // Comprueba si el servidor rechazó el cambio.
-        throw new Error(datos.error || 'No se pudo mover la nota.') // Informa el error recibido.
+      if (!respuesta.ok) {
+        throw new Error(datos.error || 'No se pudo mover la nota.')
       }
 
-      setNotas((notasActuales) => notasActuales.filter((nota) => nota.id !== id)) // Quita la nota de terminadas.
-    } catch (error) { // Maneja errores de red o del servidor.
-      await Swal.fire({ // Informa que no se pudo mover la nota.
-        icon: 'error', // Indica que ocurrió un error.
-        title: 'Error', // Muestra el título del aviso.
-        text: error.message, // Muestra el detalle del error.
+      setNotas((notasActuales) => notasActuales.filter((nota) => nota.id !== id))
+    } catch (error) {
+      await Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: error.message,
       })
     }
   }
 
-  async function eliminarNota(id) { // Solicita confirmación antes de eliminar una nota.
-    const resultado = await Swal.fire({ // Configura el aviso de confirmación.
-      title: '¿Eliminar nota?', // Pregunta si se debe eliminar la nota.
-      text: 'Esta acción no se puede deshacer.', // Informa que la acción es permanente.
-      icon: 'warning', // Indica que la acción requiere cuidado.
-      showCancelButton: true, // Permite cancelar la eliminación.
-      confirmButtonText: 'Sí, eliminar', // Define el texto del botón de confirmación.
-      cancelButtonText: 'Cancelar', // Define el texto del botón para cancelar.
+  async function eliminarNota(id) {
+    const resultado = await Swal.fire({
+      title: '¿Eliminar nota?',
+      text: 'Esta acción no se puede deshacer.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, eliminar',
+      cancelButtonText: 'Cancelar',
     })
 
-    if (!resultado.isConfirmed) { // Comprueba si se canceló la confirmación.
-      return // Conserva la nota.
+    if (!resultado.isConfirmed) {
+      return
     }
 
-    try { // Envía la solicitud de eliminación.
+    try {
       const respuesta = await fetch(`https://proyecto-final-fastnota.onrender.com/api/notas/${id}`, {
-        method: 'DELETE', // Solicita eliminar la nota.
+        method: 'DELETE',
       })
-      const datos = await respuesta.json() // Lee la respuesta del servidor.
+      const datos = await respuesta.json()
 
-      if (!respuesta.ok) { // Comprueba si el servidor rechazó la eliminación.  
-        throw new Error(datos.error || 'No se pudo eliminar la nota.') // Informa el error recibido.
+      if (!respuesta.ok) {
+        throw new Error(datos.error || 'No se pudo eliminar la nota.')
       }
 
-      setNotas((notasActuales) => notasActuales.filter((nota) => nota.id !== id)) // Quita la nota eliminada de la vista.
-    } catch (error) { // Maneja errores de red o del servidor.
-      await Swal.fire({ // Informa que no se pudo eliminar la nota.
-        icon: 'error', // Indica que ocurrió un error.
-        title: 'Error', // Muestra el título del aviso.
-        text: error.message, // Muestra el detalle del error.
+      setNotas((notasActuales) => notasActuales.filter((nota) => nota.id !== id))
+    } catch (error) {
+      await Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: error.message,
       })
     }
   }
 
-  function cerrarSesion() { // Cierra la sesión activa.
-    cerrar_sesion() // Limpia el usuario del contexto.
-    Swal.fire({ // Informa que la sesión terminó.
-      icon: 'info', // Indica una notificación informativa.
-      title: 'Sesión cerrada', // Muestra el título del aviso.
-      text: 'Has cerrado sesión correctamente', // Confirma el cierre de sesión.
+  function cerrarSesion() {
+    cerrar_sesion()
+    Swal.fire({
+      icon: 'info',
+      title: 'Sesión cerrada',
+      text: 'Has cerrado sesión correctamente',
     })
-    navegar('/login', { replace: true, state: null }) // Regresa al formulario de acceso.
+    navegar('/login', { replace: true, state: null })
   }
 
-  if (!usuario || nombre !== usuario.rutaNombre) { // Comprueba que la ruta pertenezca al usuario activo.
-    return ( // Redirige a la página de error si el perfil no coincide.
+  if (!usuario || nombre !== usuario.rutaNombre) {
+    return (
       <Navigate
         to="/error"
         replace
@@ -142,24 +142,24 @@ function Usuario() { // Define el perfil con las notas terminadas.
     )
   }
 
-  return ( // Muestra la barra de navegación y las notas terminadas.
+  return (
     <>
-      <nav className="top-navbar" aria-label="Navegación"> {/* Muestra la marca y las acciones del usuario. */}
+      <nav className="top-navbar" aria-label="Navegación">
         <NavLink className="fastnota-brand" to="/home" aria-label="FastNota, inicio">
-          <svg viewBox="0 0 32 32" aria-hidden="true"> {/* Dibuja el ícono de nota. */}
+          <svg viewBox="0 0 32 32" aria-hidden="true">
             <path d="M7 3h13l6 6v20H7z" />
             <path d="M20 3v7h6M11 16h11M11 21h11M11 26h7" />
           </svg>
           FastNota
         </NavLink>
-        <div className="top-navbar-user-controls"> {/* Agrupa los enlaces de navegación. */}
+        <div className="top-navbar-user-controls">
           <NavLink className="btn btn-outline-light" to="/home">Home</NavLink>
           <NavLink className="btn btn-outline-light" to="/editar-perfil">Editar datos</NavLink>
           <button className="btn btn-outline-light" type="button" onClick={cerrarSesion}>Cerrar sesión</button>
         </div>
       </nav>
 
-      <main className="notas-container"> {/* Contiene el perfil y las notas terminadas. */}
+      <main className="notas-container">
         <h1 className="profile-heading">
           <span className="user-avatar profile-avatar" aria-hidden="true">
             {(usuario.nombre?.[0] || '')}{(usuario.apellido?.[0] || '')}
@@ -167,20 +167,20 @@ function Usuario() { // Define el perfil con las notas terminadas.
           Perfil de {usuario.nombre} {usuario.apellido}
         </h1>
         <p className="subtitulo">Notas terminadas</p>
-        {notas.length === 0 ? ( // Comprueba si hay notas terminadas.
+        {notas.length === 0 ? (
           <p>No tienes notas terminadas.</p>
         ) : (
-          <div className="notas-grid"> {/* Presenta las notas terminadas en una cuadrícula. */}
-            {notas.map((nota) => ( // Crea una tarjeta por cada nota terminada.
+          <div className="notas-grid">
+            {notas.map((nota) => (
               <div className="nota-cuadrito" key={nota.id}>
-                <div className="nota-contenido"> {/* Muestra el contenido de la nota. */}
+                <div className="nota-contenido">
                   <h2>{nota.titulo}</h2>
                   {nota.descripcion && (
                     <p className="nota-descripcion">{renderizarTextoConEnlaces(nota.descripcion)}</p>
                   )}
                   <small>{nota.fecha}</small>
                 </div>
-                <div className="nota-acciones"> {/* Muestra las acciones disponibles para la nota. */}
+                <div className="nota-acciones">
                   <button className="button button-secondary" type="button" onClick={() => moverAHome(nota.id)}>
                     Mover a Home
                   </button>
@@ -197,4 +197,4 @@ function Usuario() { // Define el perfil con las notas terminadas.
   )
 }
 
-export default Usuario // Exporta el perfil y las notas terminadas.
+export default Usuario

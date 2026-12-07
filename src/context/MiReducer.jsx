@@ -1,21 +1,21 @@
-import type from "./type"; // Importa los identificadores de las acciones.
-const MiReducer = (estado = {}, accion) => { // Recibe el estado actual y la acción solicitada.
-    switch (accion.type) { // Selecciona la actualización según el tipo de acción.
-        case type.login: { // Guarda que el usuario inició sesión.
+import type from "./type"; 
+const MiReducer = (estado = {}, accion) => { 
+    switch (accion.type) { 
+        case type.login: { 
             return {
-                conectado: true, // Indica que existe una sesión activa.
-                usuario: accion.datos // Guarda los datos del usuario activo.
+                conectado: true, 
+                usuario: accion.datos 
             }
         }
-        case type.logout: { // Elimina el usuario del estado global.
+        case type.logout: { 
             return {
-                conectado: false, // Indica que no existe una sesión activa.
-                usuario: null // Limpia los datos del usuario activo.
+                conectado: false, 
+                usuario: null 
             }
         }
         default: {
-            return estado; // Conserva el estado si la acción no está definida.
+            return estado; 
         }
     }
 }
-export default MiReducer; // Exporta el reducer para el proveedor global.
+export default MiReducer; 

@@ -1,63 +1,63 @@
-import { useState, useContext } from 'react' // Importa hooks para estado y contexto.
-import { NavLink, useNavigate } from 'react-router-dom' // Importa enlaces y navegación.
-import Swal from 'sweetalert2' // Importa las alertas de la aplicación.
-import Contexto from '../context/Contexto.jsx' // Importa el contexto de sesión.
+import { useState, useContext } from 'react' 
+import { NavLink, useNavigate } from 'react-router-dom' 
+import Swal from 'sweetalert2' 
+import Contexto from '../context/Contexto.jsx' 
 
-function InicioSesion() { // Define el formulario de acceso.
-  const navegar = useNavigate() // Prepara la navegación después del acceso.
-  const { login } = useContext(Contexto) // Obtiene la acción para guardar la sesión.
-  const [error, setError] = useState('') // Guarda el mensaje de validación.
-  const [enviando, setEnviando] = useState(false) // Indica si la petición está en curso.
+function InicioSesion() { 
+  const navegar = useNavigate() 
+  const { login } = useContext(Contexto) 
+  const [error, setError] = useState('') 
+  const [enviando, setEnviando] = useState(false) 
 
-  async function iniciarSesion(evento) { // Procesa el envío del formulario.
-    evento.preventDefault() // Evita que el formulario recargue la página.
-    setError('') // Limpia mensajes anteriores.
+  async function iniciarSesion(evento) { 
+    evento.preventDefault() 
+    setError('') 
 
-    const formulario = new FormData(evento.currentTarget) // Lee los valores del formulario.
-    const correoOTelefono = String(formulario.get('correoOTelefono') || '').trim() // Lee y limpia el contacto.
-    const contrasena = String(formulario.get('contrasena') || '') // Lee la contraseña.
+    const formulario = new FormData(evento.currentTarget) 
+    const correoOTelefono = String(formulario.get('correoOTelefono') || '').trim() 
+    const contrasena = String(formulario.get('contrasena') || '') 
 
-    if (!correoOTelefono || !contrasena) { // Comprueba que ambos campos tengan valor.
-      setError('Escribe tu correo o teléfono y contraseña.') // Muestra el error de campos vacíos.
-      return // Detiene el envío.
+    if (!correoOTelefono || !contrasena) { 
+      setError('Escribe tu correo o teléfono y contraseña.') 
+      return 
     }
 
-    setEnviando(true) // Deshabilita el botón mientras se procesa la petición.
+    setEnviando(true) 
 
-    try { // Envía las credenciales al servidor.
+    try { 
       const respuesta = await fetch('https://proyecto-final-fastnota.onrender.com/api/login', {
-        method: 'POST', // Envía una solicitud de acceso.
-        headers: { 'Content-Type': 'application/json' }, // Indica que el cuerpo está en JSON.
-        body: JSON.stringify({ correoOTelefono, contrasena }), // Envía el contacto y la contraseña.
+        method: 'POST', 
+        headers: { 'Content-Type': 'application/json' }, 
+        body: JSON.stringify({ correoOTelefono, contrasena }), 
       })
-      const usuario = await respuesta.json() // Lee la respuesta del servidor.
+      const usuario = await respuesta.json() 
 
-      if (!respuesta.ok) { // Comprueba si el servidor rechazó el acceso.
-        setError(usuario.error || 'No se pudo iniciar sesión.') // Muestra el error recibido.
-        return // Detiene el flujo de acceso.
+      if (!respuesta.ok) { 
+        setError(usuario.error || 'No se pudo iniciar sesión.') 
+        return 
       }
 
-      login(usuario) // Guarda el usuario en la sesión activa.
+      login(usuario) 
 
-      await Swal.fire({ // Muestra una confirmación antes de navegar.
-        icon: 'success', // Indica que el acceso fue correcto.
-        title: 'Acceso correcto!', // Muestra el título de confirmación.
-        text: 'Estas siendo redirigido ...', // Informa que se abrirá el inicio.
+      await Swal.fire({ 
+        icon: 'success', 
+        title: 'Acceso correcto!', 
+        text: 'Estas siendo redirigido ...', 
       })
 
-      navegar('/home', { replace: true }) // Abre Inicio sin conservar el formulario en el historial.
-    } catch (errorLogin) { // Maneja fallos al comunicarse con el servidor.
-      setError(errorLogin.message) // Muestra el motivo del fallo.
-    } finally { // Ejecuta acciones al terminar la petición.
-      setEnviando(false) // Habilita nuevamente el botón.
+      navegar('/home', { replace: true }) 
+    } catch (errorLogin) { 
+      setError(errorLogin.message) 
+    } finally { 
+      setEnviando(false) 
     }
   }
 
-  return ( // Muestra la marca y el formulario de acceso.
+  return ( 
     <>
-      <header className="brand-hero"> {/* Presenta la marca de la aplicación. */}
+      <header className="brand-hero"> 
         <h1 className="brand-title">
-          <svg viewBox="0 0 32 32" aria-hidden="true"> {/* Dibuja el ícono de nota. */}
+          <svg viewBox="0 0 32 32" aria-hidden="true"> 
             <path d="M7 3h13l6 6v20H7z" />
             <path d="M20 3v7h6M11 16h11M11 21h11M11 26h7" />
           </svg>
@@ -65,9 +65,9 @@ function InicioSesion() { // Define el formulario de acceso.
         </h1>
         <p className="brand-tagline">Bloc de notas web minimalista. Entra, escribe y sigue con tu día</p>
       </header>
-      <main className="page"> {/* Contiene el formulario de acceso. */}
+      <main className="page"> 
         <h1>Iniciar sesión</h1>
-        <form className="form" onSubmit={iniciarSesion} noValidate> {/* Procesa el acceso con validación propia. */}
+        <form className="form" onSubmit={iniciarSesion} noValidate> 
           <label className="field">
             Correo electrónico o teléfono
             <input className="form-control" type="text" name="correoOTelefono" autoComplete="username" />
@@ -76,8 +76,8 @@ function InicioSesion() { // Define el formulario de acceso.
             Contraseña
             <input className="form-control" type="password" name="contrasena" autoComplete="current-password" />
           </label>
-          {error && <p className="form-error" role="alert">{error}</p>} {/* Muestra el error del formulario. */}
-          <div className="form-actions"> {/* Alinea los botones con el mismo ancho. */}
+          {error && <p className="form-error" role="alert">{error}</p>} 
+          <div className="form-actions"> 
             <button className="button button-primary" type="submit" disabled={enviando}>
               {enviando ? 'Iniciando sesión...' : 'Iniciar sesión'}
             </button>
@@ -89,4 +89,4 @@ function InicioSesion() { // Define el formulario de acceso.
   )
 }
 
-export default InicioSesion // Exporta el formulario de acceso.
+export default InicioSesion 

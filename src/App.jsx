@@ -1,24 +1,24 @@
-import { HashRouter, Navigate, Route, Routes } from 'react-router-dom' // Importa los componentes de navegación.
-import Inicio from './pages/home.jsx' // Importa la página principal de notas.
-import InicioSesion from './pages/login.jsx' // Importa la página de acceso.
-import Registro from './pages/registro.jsx' // Importa la página de registro.
-import PaginaError from './pages/error.jsx' // Importa la página de error.
-import Usuario from './pages/usuario.jsx' // Importa el perfil y las notas terminadas.
-import EditarPerfil from './pages/EditarPerfil.jsx' // Importa el formulario de perfil.
-import RutasPrivadas from './routes/RutasPrivadas.jsx' // Importa la protección para usuarios conectados.
-import RutasPublicas from './routes/RutasPublicas.jsx' // Importa la protección para usuarios desconectados.
-import './App.css' // Carga los estilos de la aplicación.
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom' 
+import Inicio from './pages/home.jsx' 
+import InicioSesion from './pages/login.jsx' 
+import Registro from './pages/registro.jsx' 
+import PaginaError from './pages/error.jsx' 
+import Usuario from './pages/usuario.jsx' 
+import EditarPerfil from './pages/EditarPerfil.jsx' 
+import RutasPrivadas from './routes/RutasPrivadas.jsx' 
+import RutasPublicas from './routes/RutasPublicas.jsx' 
+import './App.css' 
 
-const Aplicacion = () => { // Define las rutas disponibles en FastNota.
+const Aplicacion = () => { 
   return (
-    <HashRouter> {/* Habilita la navegación del navegador dentro de React. */}
+    <HashRouter> 
       <Routes>
-        <Route path="/" element={<Navigate to="/home" replace />} /> {/* Redirige la ruta raíz al inicio. */}
+        <Route path="/" element={<Navigate to="/home" replace />} /> 
         <Route
           path="/home"
           element={
             <RutasPrivadas>
-              <Inicio /> {/* Muestra las notas solo con sesión activa. */}
+              <Inicio /> 
             </RutasPrivadas>
           }
         />
@@ -26,7 +26,7 @@ const Aplicacion = () => { // Define las rutas disponibles en FastNota.
           path="/login"
           element={
             <RutasPublicas>
-              <InicioSesion /> {/* Muestra el acceso solo sin sesión activa. */}
+              <InicioSesion /> 
             </RutasPublicas>
           }
         />
@@ -34,7 +34,7 @@ const Aplicacion = () => { // Define las rutas disponibles en FastNota.
           path="/registro"
           element={
             <RutasPublicas>
-              <Registro /> {/* Muestra el registro solo sin sesión activa. */}
+              <Registro /> 
             </RutasPublicas>
           }
         />
@@ -42,7 +42,7 @@ const Aplicacion = () => { // Define las rutas disponibles en FastNota.
           path="/usuario/:nombre"
           element={
             <RutasPrivadas>
-              <Usuario /> {/* Protege el perfil con una sesión activa. */}
+              <Usuario /> 
             </RutasPrivadas>
           }
         />
@@ -50,11 +50,11 @@ const Aplicacion = () => { // Define las rutas disponibles en FastNota.
           path="/editar-perfil"
           element={
             <RutasPrivadas>
-              <EditarPerfil /> {/* Permite editar el perfil con sesión activa. */}
+              <EditarPerfil /> 
             </RutasPrivadas>
           }
         />
-        <Route path="/error" element={<PaginaError />} /> {/* Muestra la página de error. */}
+        <Route path="/error" element={<PaginaError />} /> 
         <Route
           path="*"
           element={
@@ -64,10 +64,10 @@ const Aplicacion = () => { // Define las rutas disponibles en FastNota.
               state={{ mensaje: 'La página solicitada no existe.' }}
             />
           }
-        /> {/* Redirige rutas desconocidas a la página de error. */}
+        /> 
       </Routes>
     </HashRouter>
   )
 }
 
-export default Aplicacion // Exporta la aplicación con sus rutas.
+export default Aplicacion 

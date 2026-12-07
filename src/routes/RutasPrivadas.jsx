@@ -1,10 +1,10 @@
-import { useContext } from "react"; // Importa el hook para leer el contexto.
-import { Navigate } from "react-router-dom"; // Importa el componente que redirige.
-import Contexto from "../context/Contexto.jsx"; // Importa los datos de sesión.
+import { useContext } from "react"; 
+import { Navigate } from "react-router-dom"; 
+import Contexto from "../context/Contexto.jsx"; 
 
-const RutasPrivadas = ({ children }) => { // Recibe la vista que requiere una sesión activa.
-    const { usuario } = useContext(Contexto); // Obtiene el usuario activo desde el contexto.
-    return usuario ? children : <Navigate to="/login" replace />; // Muestra la vista o redirige al acceso.
+const RutasPrivadas = ({ children }) => { 
+    const { usuario } = useContext(Contexto); 
+    return usuario ? children : <Navigate to="/login" replace />; 
 };
 
-export default RutasPrivadas; // Exporta la protección para las rutas privadas.
+export default RutasPrivadas; 
